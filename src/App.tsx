@@ -28,12 +28,22 @@ export default function App() {
     setText("");
   };
 
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter") {
+      if (!text) return;
+      const newTodo: Todo = { id: Date.now(), text, isDone: false };
+      setTodos([...todos, newTodo]);
+      setText("");
+    }
+  };
+
   return (
     <div style={{ padding: "20px" }}>
       <h1>My Todo</h1>
       <input
         value={text}
         onChange={(e) => setText(e.target.value)}
+        onKeyDown={handleKeyDown}
         placeholder="할 일을 입력하세요"
       />
       <button onClick={addTodo}>추가</button>
